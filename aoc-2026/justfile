@@ -1,0 +1,36 @@
+# List available recipes
+default:
+    @just --list
+
+# Scaffold src/DayNN.elm -> src/DayXX.elm and create empty input/XX.txt
+new day:
+    node runner/new.mjs {{day}}
+
+# Run a day in dev mode (Debug.log enabled). Extra args: --part 1|2, --skip-sample, --sample-only, --input <path>
+run day *args:
+    node runner/run.mjs {{day}} {{args}}
+
+# Run a day with --optimize (fast benchmark mode; requires removing Debug.log)
+opt day *args:
+    node runner/run.mjs {{day}} --optimize {{args}}
+
+# Run Elm unit tests
+test *args:
+    elm-test {{args}}
+
+# Run Elm unit tests in watch mode
+test-watch *args:
+    elm-test --watch {{args}}
+
+# Format Elm source, test, and runner files
+fmt:
+    elm-format --yes src/ tests/ runner/Runner.elm
+
+# Type-check all Elm sources and tests
+check:
+    elm make src/*.elm --output=/dev/null
+    elm-test make
+
+# Remove generated runner cache
+clean:
+    rm -rf .aoc-cache runner/Main.elm
