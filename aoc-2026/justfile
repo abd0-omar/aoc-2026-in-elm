@@ -10,6 +10,10 @@ new day:
 run day *args:
     node runner/run.mjs {{day}} {{args}}
 
+# Watch src/ and input/ and re-run on save (auto-detects latest day if omitted, e.g. `just watch` or `just watch 01 --sample-only`)
+watch *args:
+    node runner/watch.mjs {{args}}
+
 # Run a day with --optimize (fast benchmark mode; requires removing Debug.log)
 opt day *args:
     node runner/run.mjs {{day}} --optimize {{args}}

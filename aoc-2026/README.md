@@ -18,6 +18,9 @@ Each day is a single pure Elm module (`src/Day01.elm`), compiled and executed vi
 
 3. **Iterate on Part 1:**
    ```bash
+   just watch
+   # or lock to a specific day / run once:
+   just watch 01 --sample-only
    just run 01
    ```
    - Compiles only `Day01.elm` (broken WIP in other days won't interfere).
@@ -45,6 +48,7 @@ Each day is a single pure Elm module (`src/Day01.elm`), compiled and executed vi
 | --- | --- |
 | `just new <day>` | Create `src/DayXX.elm` and empty `input/XX.txt` |
 | `just run <day> [flags]` | Compile & run a day (dev build, `Debug.log` allowed) |
+| `just watch [day] [flags]` | Watch `src/` and `input/` and re-run on save (auto-detects edited day if omitted) |
 | `just opt <day> [flags]` | Compile & run a day with `--optimize` |
 | `just test` | Run `elm-test` unit tests |
 | `just test-watch` | Run `elm-test --watch` |
