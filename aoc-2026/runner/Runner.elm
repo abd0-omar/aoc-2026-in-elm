@@ -2,7 +2,6 @@ port module Runner exposing (Program, run)
 
 import Aoc exposing (Answer(..), Day, Part)
 import Json.Encode as Encode
-import Platform
 
 
 type alias Program =

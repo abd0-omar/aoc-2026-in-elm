@@ -53,6 +53,8 @@ Each day is a single pure Elm module (`src/Day01.elm`), compiled and executed vi
 | `just test` | Run `elm-test` unit tests |
 | `just test-watch` | Run `elm-test --watch` |
 | `just fmt` | Format Elm files with `elm-format` |
+| `just review` | Run `elm-review` linter |
+| `just review-fix` | Run `elm-review --fix` with interactive autofixes |
 | `just check` | Type-check all `src/*.elm` modules and `tests/` |
 | `just clean` | Clear `.aoc-cache/` and generated `runner/Main.elm` |
 

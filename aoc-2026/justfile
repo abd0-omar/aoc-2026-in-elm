@@ -26,9 +26,17 @@ test *args:
 test-watch *args:
     elm-test --watch {{args}}
 
-# Format Elm source, test, and runner files
+# Format Elm source, test, runner, and review files
 fmt:
-    elm-format --yes src/ tests/ runner/Runner.elm
+    elm-format --yes src/ tests/ runner/Runner.elm review/src/
+
+# Run elm-review linter
+review *args:
+    elm-review {{args}}
+
+# Run elm-review with interactive autofixes
+review-fix *args:
+    elm-review --fix {{args}}
 
 # Type-check all Elm sources and tests
 check:

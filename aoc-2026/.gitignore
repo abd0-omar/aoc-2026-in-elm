@@ -1,4 +1,5 @@
 /elm-stuff
+/review/elm-stuff
 /.aoc-cache
 /runner/Main.elm
 /input/*.txt
