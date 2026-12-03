@@ -2,6 +2,7 @@ module Day03 exposing (day, part1, part2)
 
 import Aoc exposing (Day)
 import Dict exposing (Dict)
+import Set exposing (Set)
 
 
 day : Day
@@ -9,9 +10,7 @@ day =
     Aoc.day 3
         { sample = sample
         , part1 = Aoc.partInt part1 (Just 2)
-        , part2 = Nothing
-
-        -- , part2 = Just (Aoc.partInt part2 (Just 0))
+        , part2 = Just (Aoc.withSample samplePart2 (Aoc.partInt part2 (Just 1)))
         }
 
 
@@ -22,6 +21,69 @@ sample =
 .....
 #.##.
 ..##."""
+
+
+samplePart2 : String
+samplePart2 =
+    """.#...
+....#
+.....
+#....
+...#."""
+
+
+
+-- set of trees, cur pos, (list after cur pos) other pos :: remaining, acc -> Int
+
+
+countAllSquares : Grid Char -> Int
+countAllSquares dict =
+    let
+        trees =
+            Dict.filter (\_ maybeTree -> maybeTree == '#') dict
+                |> Dict.keys
+
+        treeLookup =
+            Set.fromList trees
+    in
+    malformedSquares 0 trees treeLookup
+
+
+malformedSquares : Int -> List Pos -> Set Pos -> Int
+malformedSquares acc list treeLookup =
+    let
+        loop : Pos -> List Pos -> Int -> Int
+        loop ( x, y ) remaining accumulator =
+            case remaining of
+                [] ->
+                    accumulator
+
+                ( a, b ) :: rest ->
+                    let
+                        dx =
+                            a - x
+
+                        dy =
+                            b - y
+
+                        c =
+                            ( a - dy, b + dx )
+
+                        d =
+                            ( x - dy, y + dx )
+                    in
+                    if dx > 0 && dy >= 0 && Set.member c treeLookup && Set.member d treeLookup then
+                        loop ( x, y ) rest (accumulator + 1)
+
+                    else
+                        loop ( x, y ) rest accumulator
+    in
+    case list of
+        [] ->
+            acc
+
+        head :: rest ->
+            malformedSquares (acc + loop head rest 0) rest treeLookup
 
 
 part1 : String -> Int
@@ -50,7 +112,24 @@ part1 input =
 
 part2 : String -> Int
 part2 input =
-    0
+    let
+        result =
+            input
+                |> String.lines
+                |> List.map String.toList
+                |> List.indexedMap
+                    (\i row ->
+                        List.indexedMap
+                            (\j ch ->
+                                ( ( i, j ), ch )
+                            )
+                            row
+                    )
+                |> List.concat
+                |> Dict.fromList
+                |> countAllSquares
+    in
+    result
 
 
 type alias Pos =
