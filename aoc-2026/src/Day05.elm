@@ -9,9 +9,7 @@ day =
     Aoc.day 5
         { sample = sample
         , part1 = Aoc.partInt part1 (Just 4268)
-
-        -- , part2 = Just (Aoc.partInt part2 (Just 35332647))
-        , part2 = Nothing
+        , part2 = Just (Aoc.partInt part2 (Just 35332647))
         }
 
 
@@ -123,6 +121,40 @@ bfs buttons start maxSteps =
     go (enque ( start, 0 ) ( [], [] )) (Set.singleton start)
 
 
+bfs2 : List Button -> Int -> Set Int
+bfs2 buttons start =
+    let
+        go : Queue Int -> Set Int -> Set Int
+        go queue visited =
+            case deque queue of
+                ( Nothing, _ ) ->
+                    visited
+
+                ( Just current, restQueue ) ->
+                    let
+                        neighbors : List Int
+                        neighbors =
+                            List.map (\button -> applyButton button current) buttons
+
+                        ( nextQueue, nextVisited ) =
+                            List.foldl
+                                (\next ( q, seen ) ->
+                                    if next > 9999 || Set.member next seen then
+                                        ( q, seen )
+
+                                    else
+                                        ( enque next q
+                                        , Set.insert next seen
+                                        )
+                                )
+                                ( restQueue, visited )
+                                neighbors
+                    in
+                    go nextQueue nextVisited
+    in
+    go (enque start ( [], [] )) (Set.singleton start)
+
+
 enque : a -> Queue a -> Queue a
 enque button ( front, back ) =
     ( front, button :: back )
@@ -205,4 +237,15 @@ part1 input =
 
 part2 : String -> Int
 part2 input =
-    0
+    let
+        f =
+            input
+                |> parseInput
+
+        x =
+            bfs2 f 0
+                |> Debug.log " the list"
+                |> Set.toList
+                |> List.sum
+    in
+    x
